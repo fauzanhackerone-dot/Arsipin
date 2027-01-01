@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pusat Arsip — ARSIPIN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9d48fd73ae24b656===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#172554',
+        'on-primary-navy': '#FFFFFF',
+        'secondary-navy': '#1E3A8A',
+        'on-secondary-navy': '#FFFFFF',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DBEAFE',
+        'on-primary-container': '#1E3A8A',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'border': '#E2E8F0',
+        'text-secondary': '#64748B',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B36205',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'metric': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'supporting': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'metric-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'section-title': ['16px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'card-title': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'supporting': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-screen flex bg-background">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-on-background/40 z-30 lg:hidden hidden" aria-hidden="true"></div>
+
+    <!-- AppSidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 min-h-screen bg-primary-navy text-on-primary-navy flex flex-col border-r border-secondary-navy transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <div class="h-16 px-gutter-lg flex items-center justify-between border-b border-secondary-navy shrink-0">
+        <a href="#dashboard" class="flex items-center gap-gutter-sm rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0"><i data-lucide="archive" class="w-4 h-4"></i></span>
+          <div class="flex flex-col">
+            <span data-design-text-token="card-title" class="font-title text-card-title text-on-primary-navy tracking-tight">ARSIPIN</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">BREN Digital Solutions</span>
+          </div>
+        </a>
+        <button id="close-sidebar-btn" type="button" aria-label="Tutup menu navigasi" class="lg:hidden p-1 rounded text-primary-container hover:text-on-primary-navy hover:bg-secondary-navy"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <nav aria-label="Navigasi utama" class="flex-1 overflow-y-auto px-gutter-sm py-gutter-md flex flex-col gap-gutter-lg">
+        <div>
+          <p data-design-text-token="label-sm" class="px-gutter-sm mb-gutter-xs font-label text-label-sm text-primary-container uppercase tracking-wider">Utama</p>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li><a href="#dashboard" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change"><i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i><span data-design-text-token="body-md" class="font-body text-body-md">Dashboard</span></a></li>
+            <li><a href="#pusat-arsip" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-primary text-on-primary transition-colors duration-state-change"><i data-lucide="files" class="w-4 h-4 shrink-0"></i><span data-design-text-token="body-medium" class="font-body text-body-medium">Pusat Arsip</span></a></li>
+            <li><a href="#pencarian" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change"><i data-lucide="search" class="w-4 h-4 shrink-0"></i><span data-design-text-token="body-md" class="font-body text-body-md">Pencarian Dokumen</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <p data-design-text-token="label-sm" class="px-gutter-sm mb-gutter-xs font-label text-label-sm text-primary-container uppercase tracking-wider">Korespondensi &amp; Folder</p>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li><a href="#surat-masuk" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change"><span class="flex items-center gap-gutter-sm"><i data-lucide="inbox" class="w-4 h-4 shrink-0"></i><span data-design-text-token="body-md" class="font-body text-body-md">Surat Masuk</span></span><span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-secondary-navy text-on-secondary-navy font-label text-label-sm tabular-nums">18</span></a></li>
+            <li><a href="#surat-keluar" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change"><i data-lucide="send" class="w-4 h-4 shrink-0"></i><span data-design-text-token="body-md" class="font-body text-body-md">Surat Keluar</span></a></li>
+            <li><a href="#folder-kategori" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change"><i data-lucide="folder-tree" class="w-4 h-4 shrink-0"></i><span data-design-text-token="body-md" class="font-body text-body-md">Folder &amp; Kategori</span></a></li>
+            <li><a href="#disposisi" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change"><i data-lucide="git-branch" class="w-4 h-4 shrink-0"></i><span data-design-text-token="body-md" class="font-body text-body-md">Disposisi</span></a></li>
+            <li><a href="#favorit" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change"><i data-lucide="star" class="w-4 h-4 shrink-0"></i><span data-design-text-token="body-md" class="font-body text-body-md">Favorit</span></a></li>
+            <li><a href="#sampah" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change"><i data-lucide="trash-2" class="w-4 h-4 shrink-0"></i><span data-design-text-token="body-md" class="font-body text-body-md">Sampah Arsip</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <p data-design-text-token="label-sm" class="px-gutter-sm mb-gutter-xs font-label text-label-sm text-primary-container uppercase tracking-wider">Sistem &amp; Audit</p>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li><a href="#aktivitas" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change"><i data-lucide="history" class="w-4 h-4 shrink-0"></i><span data-design-text-token="body-md" class="font-body text-body-md">Aktivitas &amp; Audit</span></a></li>
+            <li><a href="#pengguna" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change"><i data-lucide="users" class="w-4 h-4 shrink-0"></i><span data-design-text-token="body-md" class="font-body text-body-md">Manajemen Pengguna</span></a></li>
+            <li><a href="#pengaturan" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change"><i data-lucide="settings" class="w-4 h-4 shrink-0"></i><span data-design-text-token="body-md" class="font-body text-body-md">Pengaturan</span></a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="p-gutter-md border-t border-secondary-navy shrink-0">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">Penyimpanan Privat</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-navy tabular-nums">4,2 / 20 GB</span>
+        </div>
+        <div class="mt-gutter-xs w-full h-1.5 rounded-full bg-secondary-navy overflow-hidden"><div class="h-full w-1/5 rounded-full bg-primary"></div></div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-surface border-b border-border px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20 shrink-0">
+        <div class="flex items-center gap-gutter-sm flex-1 max-w-xl">
+          <button id="open-sidebar-btn" type="button" aria-label="Buka menu navigasi" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle"><i data-lucide="menu" class="w-5 h-5"></i></button>
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="flex-1 relative flex items-center">
+            <span data-design-text-token="body-medium" class="sr-only font-body text-body-medium">Cari arsip global</span>
+            <span aria-hidden="true" class="absolute left-3 text-text-secondary pointer-events-none"><i data-lucide="search" class="w-4 h-4"></i></span>
+            <input id="archive-search" type="search" placeholder="Cari nomor surat, judul, perihal, atau pengirim..." class="w-full pl-9 pr-gutter-md py-gutter-sm rounded bg-background border border-border text-body-md text-on-surface placeholder:text-text-secondary focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+          </label>
+        </div>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="body-medium" class="font-body text-body-medium hidden sm:inline">Tambah Arsip</span>
+          </button>
+          <div class="flex items-center gap-gutter-sm pl-gutter-md border-l border-border">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-navy text-on-primary-navy font-label text-label-sm shrink-0">BS</span>
+            <div class="hidden md:flex flex-col">
+              <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Budi Santoso</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Administrator</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-lg">
+          <!-- PageHeader -->
+          <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 data-design-text-token="page-title" class="font-title text-page-title text-on-surface">Pusat Arsip</h1>
+              <p data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary">Daftar terpusat seluruh surat dan dokumen digital beserta metadata dan lampiran.</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <select id="category-filter" aria-label="Filter kategori" class="px-gutter-md py-gutter-sm rounded bg-surface border border-border text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container">
+                <option value="Semua">Semua Kategori</option>
+                <option value="Surat Masuk">Surat Masuk</option>
+                <option value="Surat Keluar">Surat Keluar</option>
+                <option value="Surat Keputusan">Surat Keputusan</option>
+                <option value="Surat Undangan">Surat Undangan</option>
+              </select>
+              <select id="status-filter" aria-label="Filter status" class="px-gutter-md py-gutter-sm rounded bg-surface border border-border text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container">
+                <option value="Semua">Semua Status</option>
+                <option value="Baru">Baru</option>
+                <option value="Diproses">Diproses</option>
+                <option value="Selesai">Selesai</option>
+                <option value="Diarsipkan">Diarsipkan</option>
+              </select>
+            </div>
+          </section>
+
+          <!-- Bulk Action Bar (visible when rows selected) -->
+          <div id="bulk-bar" class="bg-primary-container border border-primary rounded-md px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md hidden">
+            <span id="bulk-count" data-design-text-token="body-medium" class="font-body text-body-medium text-on-primary-container">1 arsip dipilih</span>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" class="px-gutter-sm py-1 rounded bg-surface border border-border text-label-sm font-label text-on-surface hover:bg-surface-subtle">Pindahkan Kategori</button>
+              <button type="button" class="px-gutter-sm py-1 rounded bg-danger text-on-danger text-label-sm font-label hover:bg-on-danger-container">Hapus ke Sampah</button>
+            </div>
+          </div>
+
+          <!-- Selectable DataTable -->
+          <section data-component-id="table-selectable" data-component-type="table" data-component-variant="selectable" class="bg-surface border border-border rounded-md overflow-hidden flex flex-col">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-subtle border-b border-border">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-gutter-sm w-10">
+                      <input id="select-all-cb" type="checkbox" aria-label="Pilih semua arsip" class="rounded-sm border-border text-primary focus:ring-primary">
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle uppercase tracking-wider">Nomor Surat</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle uppercase tracking-wider">Judul &amp; Perihal</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle uppercase tracking-wider">Pengirim / Penerima</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle uppercase tracking-wider">Kategori</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle uppercase tracking-wider">Tanggal</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle uppercase tracking-wider">Status</span></th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle uppercase tracking-wider">Aksi</span></th>
+                  </tr>
+                </thead>
+                <tbody id="archive-tbody" class="divide-y divide-border">
+                  <tr class="hover:bg-background">
+                    <td class="px-gutter-md py-gutter-sm"><input type="checkbox" aria-label="Pilih 001/BREN/I/2027" class="row-cb rounded-sm border-border text-primary focus:ring-primary"></td>
+                    <td class="px-gutter-md py-gutter-sm whitespace-nowrap"><span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">001/BREN/I/2027</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Permohonan Audit Keamanan Infrastruktur</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary">Divisi Keamanan TI</span></td>
+                    <td class="px-gutter-md py-gutter-sm whitespace-nowrap"><span data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary">Surat Masuk</span></td>
+                    <td class="px-gutter-md py-gutter-sm whitespace-nowrap"><span data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary tabular-nums">01 Jan 2027</span></td>
+                    <td class="px-gutter-md py-gutter-sm whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Baru</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right whitespace-nowrap">
+                      <button type="button" aria-label="Lihat detail 001/BREN/I/2027" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-border text-on-surface-subtle hover:bg-surface-subtle"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                      <button type="button" aria-label="Unduh 001/BREN/I/2027" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-border text-on-surface-subtle hover:bg-surface-subtle"><i data-lucide="download" class="w-4 h-4"></i></button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-background">
+                    <td class="px-gutter-md py-gutter-sm"><input type="checkbox" aria-label="Pilih 014/SK-HRD/I/2027" class="row-cb rounded-sm border-border text-primary focus:ring-primary"></td>
+                    <td class="px-gutter-md py-gutter-sm whitespace-nowrap"><span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">014/SK-HRD/I/2027</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">SK Pengangkatan Tim Pengelola Arsip</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary">Direktorat SDM</span></td>
+                    <td class="px-gutter-md py-gutter-sm whitespace-nowrap"><span data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary">Surat Keputusan</span></td>
+                    <td class="px-gutter-md py-gutter-sm whitespace-nowrap"><span data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary tabular-nums">31 Des 2026</span></td>
+                    <td class="px-gutter-md py-gutter-sm whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Selesai</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right whitespace-nowrap">
+                      <button type="button" aria-label="Lihat detail 014/SK-HRD/I/2027" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-border text-on-surface-subtle hover:bg-surface-subtle"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                      <button type="button" aria-label="Unduh 014/SK-HRD/I/2027" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-border text-on-surface-subtle hover:bg-surface-subtle"><i data-lucide="download" class="w-4 h-4"></i></button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-background">
+                    <td class="px-gutter-md py-gutter-sm"><input type="checkbox" aria-label="Pilih 089/UND-MITRA/XII/2026" class="row-cb rounded-sm border-border text-primary focus:ring-primary"></td>
+                    <td class="px-gutter-md py-gutter-sm whitespace-nowrap"><span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">089/UND-MITRA/XII/2026</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Undangan Rapat Evaluasi Q4 2026</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary">PT Mitra Nusantara</span></td>
+                    <td class="px-gutter-md py-gutter-sm whitespace-nowrap"><span data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary">Surat Undangan</span></td>
+                    <td class="px-gutter-md py-gutter-sm whitespace-nowrap"><span data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary tabular-nums">29 Des 2026</span></td>
+                    <td class="px-gutter-md py-gutter-sm whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Diproses</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right whitespace-nowrap">
+                      <button type="button" aria-label="Lihat detail 089/UND-MITRA/XII/2026" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-border text-on-surface-subtle hover:bg-surface-subtle"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                      <button type="button" aria-label="Unduh 089/UND-MITRA/XII/2026" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-border text-on-surface-subtle hover:bg-surface-subtle"><i data-lucide="download" class="w-4 h-4"></i></button>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-background">
+                    <td class="px-gutter-md py-gutter-sm"><input type="checkbox" aria-label="Pilih 042/KEU-INV/XII/2026" class="row-cb rounded-sm border-border text-primary focus:ring-primary"></td>
+                    <td class="px-gutter-md py-gutter-sm whitespace-nowrap"><span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">042/KEU-INV/XII/2026</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Pengiriman Invoice Layanan Cloud Tahunan</span></td>
+                    <td class="px-gutter-md py-gutter-sm"><span data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary">Divisi Keuangan</span></td>
+                    <td class="px-gutter-md py-gutter-sm whitespace-nowrap"><span data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary">Surat Keluar</span></td>
+                    <td class="px-gutter-md py-gutter-sm whitespace-nowrap"><span data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary tabular-nums">28 Des 2026</span></td>
+                    <td class="px-gutter-md py-gutter-sm whitespace-nowrap"><span class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-surface-subtle text-on-surface-subtle font-label text-label-sm">Diarsipkan</span></td>
+                    <td class="px-gutter-md py-gutter-sm text-right whitespace-nowrap">
+                      <button type="button" aria-label="Lihat detail 042/KEU-INV/XII/2026" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-border text-on-surface-subtle hover:bg-surface-subtle"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                      <button type="button" aria-label="Unduh 042/KEU-INV/XII/2026" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface border border-border text-on-surface-subtle hover:bg-surface-subtle"><i data-lucide="download" class="w-4 h-4"></i></button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- DataTablePagination -->
+            <div class="px-gutter-md py-gutter-sm border-t border-border bg-surface flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+              <span data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary tabular-nums">Menampilkan 1–4 dari 1.284 arsip</span>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" disabled class="px-gutter-sm py-1 rounded border border-border bg-surface-subtle text-text-secondary font-label text-label-sm cursor-not-allowed">Sebelumnya</button>
+                <button type="button" class="px-gutter-sm py-1 rounded bg-primary text-on-primary font-label text-label-sm tabular-nums">1</button>
+                <button type="button" class="px-gutter-sm py-1 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm tabular-nums">2</button>
+                <button type="button" class="px-gutter-sm py-1 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm tabular-nums">3</button>
+                <button type="button" class="px-gutter-sm py-1 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle font-label text-label-sm">Berikutnya</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const toggleDrawer = (open) => { sidebar.classList.toggle('-translate-x-full', !open); backdrop.classList.toggle('hidden', !open); };
+      document.getElementById('open-sidebar-btn').addEventListener('click', () => toggleDrawer(true));
+      document.getElementById('close-sidebar-btn').addEventListener('click', () => toggleDrawer(false));
+      backdrop.addEventListener('click', () => toggleDrawer(false));
+
+      const bulkBar = document.getElementById('bulk-bar');
+      const bulkCount = document.getElementById('bulk-count');
+      const rowCbs = document.querySelectorAll('.row-cb');
+      const updateBulk = () => {
+        const count = Array.from(rowCbs).filter(c => c.checked).length;
+        bulkBar.classList.toggle('hidden', count === 0);
+        bulkCount.textContent = `${count} arsip dipilih`;
+      };
+      rowCbs.forEach(cb => cb.addEventListener('change', updateBulk));
+      document.getElementById('select-all-cb').addEventListener('change', (e) => {
+        rowCbs.forEach(cb => cb.checked = e.target.checked);
+        updateBulk();
+      });
+    });
+  </script>
+
+
+</body></html>

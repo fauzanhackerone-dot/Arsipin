@@ -1,0 +1,6 @@
+{
+  "name": "ARSIPIN",
+  "description": "Sistem Manajemen Arsip Digital Terpadu untuk pengelolaan surat masuk, surat keluar, disposisi, kategori, folder, pencarian cepat, dan audit aktivitas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

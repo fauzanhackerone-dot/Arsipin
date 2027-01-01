@@ -1,0 +1,687 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — ARSIPIN</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="9d48fd73ae24b656===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#172554',
+        'on-primary-navy': '#FFFFFF',
+        'secondary-navy': '#1E3A8A',
+        'on-secondary-navy': '#FFFFFF',
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DBEAFE',
+        'on-primary-container': '#1E3A8A',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'border': '#E2E8F0',
+        'text-secondary': '#64748B',
+        'success': '#12883E',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B36205',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'metric': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'supporting': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'metric-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'page-title': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'section-title': ['16px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'card-title': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'supporting': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-screen flex bg-background">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-on-background/40 z-30 lg:hidden hidden" aria-hidden="true"></div>
+
+    <!-- AppSidebar (Left ~256px) -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 min-h-screen bg-primary-navy text-on-primary-navy flex flex-col border-r border-secondary-navy transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter shrink-0">
+      <!-- Brand Header -->
+      <div class="h-16 px-gutter-lg flex items-center justify-between border-b border-secondary-navy shrink-0">
+        <a href="#dashboard" class="flex items-center gap-gutter-sm rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+            <i data-lucide="archive" class="w-4 h-4"></i>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="card-title" class="font-title text-card-title text-on-primary-navy tracking-tight">ARSIPIN</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">BREN Digital Solutions</span>
+          </div>
+        </a>
+        <button id="close-sidebar-btn" type="button" aria-label="Tutup menu navigasi" class="lg:hidden p-1 rounded text-primary-container hover:text-on-primary-navy hover:bg-secondary-navy">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav aria-label="Navigasi utama" class="flex-1 overflow-y-auto px-gutter-sm py-gutter-md flex flex-col gap-gutter-lg">
+        <div>
+          <p data-design-text-token="label-sm" class="px-gutter-sm mb-gutter-xs font-label text-label-sm text-primary-container uppercase tracking-wider">Utama</p>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li>
+              <a href="#dashboard" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-primary text-on-primary transition-colors duration-state-change">
+                <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+                <span data-design-text-token="body-medium" class="font-body text-body-medium">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="#pusat-arsip" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change">
+                <i data-lucide="files" class="w-4 h-4 shrink-0"></i>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Pusat Arsip</span>
+              </a>
+            </li>
+            <li>
+              <a href="#pencarian" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change">
+                <i data-lucide="search" class="w-4 h-4 shrink-0"></i>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Pencarian Dokumen</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p data-design-text-token="label-sm" class="px-gutter-sm mb-gutter-xs font-label text-label-sm text-primary-container uppercase tracking-wider">Korespondensi &amp; Folder</p>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li>
+              <a href="#surat-masuk" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change">
+                <span class="flex items-center gap-gutter-sm">
+                  <i data-lucide="inbox" class="w-4 h-4 shrink-0"></i>
+                  <span data-design-text-token="body-md" class="font-body text-body-md">Surat Masuk</span>
+                </span>
+                <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-secondary-navy text-on-secondary-navy font-label text-label-sm tabular-nums">18</span>
+              </a>
+            </li>
+            <li>
+              <a href="#surat-keluar" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change">
+                <i data-lucide="send" class="w-4 h-4 shrink-0"></i>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Surat Keluar</span>
+              </a>
+            </li>
+            <li>
+              <a href="#folder-kategori" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change">
+                <i data-lucide="folder-tree" class="w-4 h-4 shrink-0"></i>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Folder &amp; Kategori</span>
+              </a>
+            </li>
+            <li>
+              <a href="#disposisi" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change">
+                <i data-lucide="git-branch" class="w-4 h-4 shrink-0"></i>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Disposisi</span>
+              </a>
+            </li>
+            <li>
+              <a href="#favorit" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change">
+                <i data-lucide="star" class="w-4 h-4 shrink-0"></i>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Favorit</span>
+              </a>
+            </li>
+            <li>
+              <a href="#sampah" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change">
+                <i data-lucide="trash-2" class="w-4 h-4 shrink-0"></i>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Sampah Arsip</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p data-design-text-token="label-sm" class="px-gutter-sm mb-gutter-xs font-label text-label-sm text-primary-container uppercase tracking-wider">Sistem &amp; Audit</p>
+          <ul class="flex flex-col gap-gutter-xs">
+            <li>
+              <a href="#aktivitas" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change">
+                <i data-lucide="history" class="w-4 h-4 shrink-0"></i>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Aktivitas &amp; Audit</span>
+              </a>
+            </li>
+            <li>
+              <a href="#pengguna" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change">
+                <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Manajemen Pengguna</span>
+              </a>
+            </li>
+            <li>
+              <a href="#pengaturan" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy transition-colors duration-state-change">
+                <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Pengaturan</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="p-gutter-md border-t border-secondary-navy shrink-0">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container">Penyimpanan Privat</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-navy tabular-nums">4,2 / 20 GB</span>
+        </div>
+        <div class="mt-gutter-xs w-full h-1.5 rounded-full bg-secondary-navy overflow-hidden">
+          <div class="h-full w-1/5 rounded-full bg-primary"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- AppHeader (Topbar Horizontal) -->
+      <header class="h-16 bg-surface border-b border-border px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md sticky top-0 z-20 shrink-0">
+        <div class="flex items-center gap-gutter-sm flex-1 max-w-xl">
+          <button id="open-sidebar-btn" type="button" aria-label="Buka menu navigasi" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+
+          <!-- Global Quick Search -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="search" class="flex-1 relative flex items-center">
+            <span data-design-text-token="body-medium" class="sr-only font-body text-body-medium">Cari arsip global</span>
+            <span aria-hidden="true" class="absolute left-3 text-text-secondary pointer-events-none">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </span>
+            <input id="global-search-input" type="search" placeholder="Cari nomor surat, judul, perihal, atau pengirim..." class="w-full pl-9 pr-gutter-md py-gutter-sm rounded bg-background border border-border text-body-md text-on-surface placeholder:text-text-secondary focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors duration-state-change">
+          </label>
+        </div>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <!-- Quick Add Archive CTA -->
+          <button id="quick-add-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="body-medium" class="font-body text-body-medium hidden sm:inline">Tambah Arsip</span>
+          </button>
+
+          <!-- User Profile -->
+          <div class="flex items-center gap-gutter-sm pl-gutter-md border-l border-border">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary-navy text-on-primary-navy font-label text-label-sm shrink-0">BS</span>
+            <div class="hidden md:flex flex-col">
+              <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Budi Santoso</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Administrator</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content Area -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-lg">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-lg">
+
+          <!-- PageHeader & Period Filter -->
+          <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 data-design-text-token="page-title" class="font-title text-page-title text-on-surface">Dashboard</h1>
+              <p data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary">Ringkasan inventaris arsip digital, korespondensi surat, dan aktivitas sistem terkini.</p>
+            </div>
+
+            <div class="inline-flex items-center p-1 rounded bg-surface border border-border self-start sm:self-auto" role="group" aria-label="Filter periode statistik">
+              <button type="button" data-period="all" class="period-btn px-gutter-sm py-1 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm transition-colors duration-state-change">Semua</button>
+              <button type="button" data-period="month" class="period-btn px-gutter-sm py-1 rounded-sm text-text-secondary hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">Bulan Ini</button>
+              <button type="button" data-period="week" class="period-btn px-gutter-sm py-1 rounded-sm text-text-secondary hover:text-on-surface font-label text-label-sm transition-colors duration-state-change">7 Hari</button>
+            </div>
+          </section>
+
+          <!-- StatCards Grid -->
+          <section aria-label="Statistik arsip" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface border border-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h2 data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary">Total Arsip</h2>
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary-container text-on-primary-container">
+                  <i data-lucide="archive" class="w-4 h-4"></i>
+                </span>
+              </header>
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <p id="stat-total-arsip" data-design-text-token="metric-lg" class="font-metric text-metric-lg text-on-surface tabular-nums">1.284</p>
+                <span id="stat-total-arsip-sub" data-design-text-token="label-sm" class="font-label text-label-sm text-success">+42 bulan ini</span>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface border border-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h2 data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary">Total Surat Masuk</h2>
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-warning-container text-on-warning-container">
+                  <i data-lucide="inbox" class="w-4 h-4"></i>
+                </span>
+              </header>
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <p id="stat-surat-masuk" data-design-text-token="metric-lg" class="font-metric text-metric-lg text-on-surface tabular-nums">542</p>
+                <span id="stat-surat-masuk-sub" data-design-text-token="label-sm" class="font-label text-label-sm text-warning">18 perlu diproses</span>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface border border-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h2 data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary">Total Surat Keluar</h2>
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-success-container text-on-success-container">
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                </span>
+              </header>
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <p id="stat-surat-keluar" data-design-text-token="metric-lg" class="font-metric text-metric-lg text-on-surface tabular-nums">419</p>
+                <span id="stat-surat-keluar-sub" data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">6 draft aktif</span>
+              </div>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface border border-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h2 data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary">Total Kategori</h2>
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-subtle text-on-surface-subtle">
+                  <i data-lucide="folder-tree" class="w-4 h-4"></i>
+                </span>
+              </header>
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <p id="stat-kategori" data-design-text-token="metric-lg" class="font-metric text-metric-lg text-on-surface tabular-nums">7</p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">32 folder aktif</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- Main Content Split: Dokumen Terbaru (2/3) + Aktivitas Terbaru (1/3) -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+
+            <!-- Dokumen Terbaru -->
+            <section class="lg:col-span-2 bg-surface border border-border rounded-md flex flex-col">
+              <div class="p-gutter-md lg:px-gutter-lg border-b border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <h2 data-design-text-token="section-title" class="font-title text-section-title text-on-surface">Dokumen Terbaru</h2>
+                  <span id="doc-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container tabular-nums">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">5</span>
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-gutter-xs" role="tablist" aria-label="Filter jenis dokumen">
+                  <button type="button" data-filter="Semua" class="doc-filter-btn px-gutter-sm py-1 rounded-sm bg-surface-subtle text-on-surface font-label text-label-sm">Semua</button>
+                  <button type="button" data-filter="Surat Masuk" class="doc-filter-btn px-gutter-sm py-1 rounded-sm text-text-secondary hover:text-on-surface font-label text-label-sm">Surat Masuk</button>
+                  <button type="button" data-filter="Surat Keluar" class="doc-filter-btn px-gutter-sm py-1 rounded-sm text-text-secondary hover:text-on-surface font-label text-label-sm">Surat Keluar</button>
+                </div>
+              </div>
+
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface-subtle border-b border-border">
+                    <tr>
+                      <th scope="col" class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle uppercase tracking-wider">Nomor Surat</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle uppercase tracking-wider">Judul &amp; Perihal</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle uppercase tracking-wider">Kategori</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle uppercase tracking-wider">Tanggal</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle uppercase tracking-wider">Status</span>
+                      </th>
+                      <th scope="col" class="px-gutter-md py-gutter-sm text-right">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-subtle uppercase tracking-wider">Aksi</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-docs-tbody" class="divide-y divide-border">
+                    <!-- Rows populated via JS for search/filter/quick-add interactivity -->
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Empty State when search/filter finds nothing -->
+              <div id="docs-empty-state" class="p-gutter-xl text-center flex flex-col items-center gap-gutter-sm hidden">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-subtle text-text-secondary">
+                  <i data-lucide="file-search" class="w-5 h-5"></i>
+                </span>
+                <p data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Dokumen tidak ditemukan</p>
+                <p data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary">Coba ubah kata kunci pencarian atau reset filter jenis dokumen.</p>
+                <button id="reset-filter-btn" type="button" class="mt-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface border border-border text-body-medium font-body text-on-surface hover:bg-surface-subtle">
+                  <span data-design-text-token="body-medium">Reset Filter</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Aktivitas Terbaru -->
+            <section class="bg-surface border border-border rounded-md flex flex-col">
+              <div class="p-gutter-md lg:px-gutter-lg border-b border-border flex items-center justify-between gap-gutter-sm">
+                <h2 data-design-text-token="section-title" class="font-title text-section-title text-on-surface">Aktivitas Terbaru</h2>
+                <a href="#aktivitas" class="font-label text-label-sm text-primary hover:underline">Lihat Audit</a>
+              </div>
+
+              <ul id="activity-list" class="divide-y divide-border">
+                <li class="p-gutter-md flex items-start gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary-container text-on-primary-container shrink-0 mt-0.5">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface"><span class="font-medium">Budi Santoso</span> mengunggah arsip <span class="font-medium tabular-nums">001/BREN/I/2027</span></p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary mt-0.5">10 menit lalu</p>
+                  </div>
+                </li>
+                <li class="p-gutter-md flex items-start gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-success-container text-on-success-container shrink-0 mt-0.5">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface"><span class="font-medium">Siti Aminah</span> menyelesaikan <span class="font-medium tabular-nums">014/SK-HRD/I/2027</span></p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary mt-0.5">1 jam lalu</p>
+                  </div>
+                </li>
+                <li class="p-gutter-md flex items-start gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-warning-container text-on-warning-container shrink-0 mt-0.5">
+                    <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface"><span class="font-medium">Rizky Pratama</span> meneruskan disposisi ke Divisi Keuangan</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary mt-0.5">3 jam lalu</p>
+                  </div>
+                </li>
+                <li class="p-gutter-md flex items-start gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-subtle text-on-surface-subtle shrink-0 mt-0.5">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface"><span class="font-medium">Andi Wijaya</span> mengunduh lampiran Kontrak Cloud 2027</p>
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary mt-0.5">Kemarin, 16:40</p>
+                  </div>
+                </li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Quick Add Archive Modal (FormDialog) -->
+  <div id="quick-add-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-on-background/50 hidden">
+    <div class="bg-surface border border-border rounded-lg w-full max-w-lg overflow-hidden shadow-lg">
+      <div class="px-gutter-lg py-gutter-md border-b border-border flex items-center justify-between">
+        <h2 id="modal-title" data-design-text-token="section-title" class="font-title text-section-title text-on-surface">Tambah Arsip Baru</h2>
+        <button id="close-modal-btn" type="button" aria-label="Tutup dialog" class="p-1 rounded text-text-secondary hover:bg-surface-subtle hover:text-on-surface">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="quick-add-form" class="p-gutter-lg flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Nomor Surat <span class="text-danger">*</span></span>
+          <input id="input-nomor" type="text" required placeholder="Contoh: 005/BREN/I/2027" class="w-full px-gutter-md py-gutter-sm rounded bg-surface border border-border text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+          <span id="duplicate-warning" class="font-label text-label-sm text-warning hidden">Peringatan: Nomor surat ini sudah terdaftar di arsip.</span>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Judul Dokumen <span class="text-danger">*</span></span>
+          <input id="input-judul" type="text" required placeholder="Contoh: Surat Penawaran Kerja Sama Sistem" class="w-full px-gutter-md py-gutter-sm rounded bg-surface border border-border text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Kategori</span>
+            <select id="input-kategori" class="w-full px-gutter-md py-gutter-sm rounded bg-surface border border-border text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+              <option value="Surat Masuk">Surat Masuk</option>
+              <option value="Surat Keluar">Surat Keluar</option>
+              <option value="Surat Keputusan">Surat Keputusan</option>
+              <option value="Surat Undangan">Surat Undangan</option>
+              <option value="Dokumen Penting">Dokumen Penting</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Tanggal Surat <span class="text-danger">*</span></span>
+            <input id="input-tanggal" type="date" required value="2027-01-01" class="w-full px-gutter-md py-gutter-sm rounded bg-surface border border-border text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+          </label>
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-border">
+          <button id="cancel-modal-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-surface border border-border text-body-medium font-body text-on-surface hover:bg-surface-subtle">Batal</button>
+          <button type="submit" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-secondary-navy text-body-medium font-body">Simpan Arsip</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" role="status" class="fixed bottom-6 right-6 z-50 bg-primary-navy text-on-primary-navy px-gutter-md py-gutter-sm rounded-md shadow-lg flex items-center gap-gutter-sm hidden">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-success-container"></i>
+    <span id="toast-message" data-design-text-token="body-medium" class="font-body text-body-medium">Arsip berhasil ditambahkan.</span>
+  </div>
+
+  <script>
+    const initialDocs = [
+      { nomor: '001/BREN/I/2027', judul: 'Permohonan Audit Keamanan Infrastruktur', kategori: 'Surat Masuk', tanggal: '01 Jan 2027', status: 'Baru' },
+      { nomor: '014/SK-HRD/I/2027', judul: 'SK Pengangkatan Tim Pengelola Arsip', kategori: 'Surat Keputusan', tanggal: '31 Des 2026', status: 'Selesai' },
+      { nomor: '089/UND-MITRA/XII/2026', judul: 'Undangan Rapat Evaluasi Q4 2026', kategori: 'Surat Undangan', tanggal: '29 Des 2026', status: 'Diproses' },
+      { nomor: '042/KEU-INV/XII/2026', judul: 'Pengiriman Invoice Layanan Cloud Tahunan', kategori: 'Surat Keluar', tanggal: '28 Des 2026', status: 'Diarsipkan' },
+      { nomor: '118/EXT-BAPPEDA/XII/2026', judul: 'Surat Pengantar Dokumen Perencanaan', kategori: 'Surat Masuk', tanggal: '26 Des 2026', status: 'Diproses' }
+    ];
+
+    const periodStats = {
+      all: { total: '1.284', totalSub: '+42 bulan ini', masuk: '542', masukSub: '18 perlu diproses', keluar: '419', keluarSub: '6 draft aktif' },
+      month: { total: '42', totalSub: 'Des 2026 – Jan 2027', masuk: '24', masukSub: '6 perlu diproses', keluar: '18', keluarSub: '2 draft aktif' },
+      week: { total: '11', totalSub: '7 hari terakhir', masuk: '7', masukSub: '3 perlu diproses', keluar: '4', keluarSub: '1 draft aktif' }
+    };
+
+    let docs = [...initialDocs];
+    let activeFilter = 'Semua';
+    let searchQuery = '';
+
+    function getStatusBadge(status) {
+      const map = {
+        'Baru': { bg: 'bg-primary-container', text: 'text-on-primary-container', dot: 'bg-primary' },
+        'Diproses': { bg: 'bg-warning-container', text: 'text-on-warning-container', dot: 'bg-warning' },
+        'Selesai': { bg: 'bg-success-container', text: 'text-on-success-container', dot: 'bg-success' },
+        'Diarsipkan': { bg: 'bg-surface-subtle', text: 'text-on-surface-subtle', dot: 'bg-text-secondary' }
+      };
+      const s = map[status] || map['Diarsipkan'];
+      return `<span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full ${s.bg} ${s.text}"><span class="w-1.5 h-1.5 rounded-full ${s.dot}"></span><span data-design-text-token="label-sm" class="font-label text-label-sm">${status}</span></span>`;
+    }
+
+    function renderDocs() {
+      const tbody = document.getElementById('recent-docs-tbody');
+      const empty = document.getElementById('docs-empty-state');
+      const countBadge = document.querySelector('#doc-count-badge span');
+
+      const filtered = docs.filter(d => {
+        const matchType = activeFilter === 'Semua' || d.kategori === activeFilter;
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q || d.nomor.toLowerCase().includes(q) || d.judul.toLowerCase().includes(q) || d.kategori.toLowerCase().includes(q);
+        return matchType && matchSearch;
+      });
+
+      countBadge.textContent = String(filtered.length);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      tbody.innerHTML = filtered.map(d => `
+        <tr class="hover:bg-background transition-colors duration-state-change">
+          <td class="px-gutter-md py-gutter-sm whitespace-nowrap">
+            <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">${d.nomor}</span>
+          </td>
+          <td class="px-gutter-md py-gutter-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">${d.judul}</span>
+          </td>
+          <td class="px-gutter-md py-gutter-sm whitespace-nowrap">
+            <span data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary">${d.kategori}</span>
+          </td>
+          <td class="px-gutter-md py-gutter-sm whitespace-nowrap">
+            <span data-design-text-token="supporting" class="font-supporting text-supporting text-text-secondary tabular-nums">${d.tanggal}</span>
+          </td>
+          <td class="px-gutter-md py-gutter-sm whitespace-nowrap">
+            ${getStatusBadge(d.status)}
+          </td>
+          <td class="px-gutter-md py-gutter-sm text-right whitespace-nowrap">
+            <button type="button" aria-label="Unduh ${d.nomor}" onclick="showToast('Mengunduh lampiran ${d.nomor}...')" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface text-on-surface-subtle border border-border hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+              <i data-lucide="download" class="w-4 h-4"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDocs();
+      if (window.lucide) lucide.createIcons();
+
+      // Mobile drawer
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const toggleDrawer = (open) => {
+        sidebar.classList.toggle('-translate-x-full', !open);
+        backdrop.classList.toggle('hidden', !open);
+      };
+      document.getElementById('open-sidebar-btn').addEventListener('click', () => toggleDrawer(true));
+      document.getElementById('close-sidebar-btn').addEventListener('click', () => toggleDrawer(false));
+      backdrop.addEventListener('click', () => toggleDrawer(false));
+
+      // Period filter
+      document.querySelectorAll('.period-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.period-btn').forEach(b => {
+            b.classList.remove('bg-primary-container', 'text-on-primary-container');
+            b.classList.add('text-text-secondary');
+          });
+          btn.classList.add('bg-primary-container', 'text-on-primary-container');
+          btn.classList.remove('text-text-secondary');
+
+          const p = periodStats[btn.dataset.period];
+          document.getElementById('stat-total-arsip').textContent = p.total;
+          document.getElementById('stat-total-arsip-sub').textContent = p.totalSub;
+          document.getElementById('stat-surat-masuk').textContent = p.masuk;
+          document.getElementById('stat-surat-masuk-sub').textContent = p.masukSub;
+          document.getElementById('stat-surat-keluar').textContent = p.keluar;
+          document.getElementById('stat-surat-keluar-sub').textContent = p.keluarSub;
+        });
+      });
+
+      // Document filter tabs
+      document.querySelectorAll('.doc-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          document.querySelectorAll('.doc-filter-btn').forEach(b => {
+            b.classList.remove('bg-surface-subtle', 'text-on-surface');
+            b.classList.add('text-text-secondary');
+          });
+          btn.classList.add('bg-surface-subtle', 'text-on-surface');
+          btn.classList.remove('text-text-secondary');
+          renderDocs();
+        });
+      });
+
+      // Global search
+      document.getElementById('global-search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderDocs();
+      });
+
+      document.getElementById('reset-filter-btn').addEventListener('click', () => {
+        searchQuery = '';
+        activeFilter = 'Semua';
+        document.getElementById('global-search-input').value = '';
+        renderDocs();
+      });
+
+      // Modal Quick Add
+      const modal = document.getElementById('quick-add-modal');
+      const openModal = () => modal.classList.remove('hidden');
+      const closeModal = () => modal.classList.add('hidden');
+      document.getElementById('quick-add-btn').addEventListener('click', openModal);
+      document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+      document.getElementById('cancel-modal-btn').addEventListener('click', closeModal);
+
+      document.getElementById('input-nomor').addEventListener('input', (e) => {
+        const val = e.target.value.trim().toLowerCase();
+        const exists = docs.some(d => d.nomor.toLowerCase() === val);
+        document.getElementById('duplicate-warning').classList.toggle('hidden', !exists);
+      });
+
+      document.getElementById('quick-add-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nomor = document.getElementById('input-nomor').value.trim();
+        const judul = document.getElementById('input-judul').value.trim();
+        const kategori = document.getElementById('input-kategori').value;
+        docs.unshift({ nomor, judul, kategori, tanggal: '01 Jan 2027', status: 'Baru' });
+        renderDocs();
+        e.target.reset();
+        closeModal();
+        showToast(`Arsip ${nomor} berhasil ditambahkan.`);
+      });
+    });
+  </script>
+
+
+</body></html>
