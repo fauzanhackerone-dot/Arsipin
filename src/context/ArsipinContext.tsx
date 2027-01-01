@@ -367,7 +367,7 @@ export const ArsipinProvider: React.FC<{ children: React.ReactNode }> = ({ child
           return;
         }
       }
-      downloadDocumentFile(doc);
+      downloadDocumentFile(doc, state.currentUserId);
       showToast(`Mengunduh ${doc.fileName}...`);
     },
     [showToast]
@@ -508,7 +508,7 @@ export const ArsipinProvider: React.FC<{ children: React.ReactNode }> = ({ child
       showToast(res.data?.error || 'Backup gagal dijalankan', 'danger');
       return;
     }
-    downloadJsonBackup(state, state.currentUserId);
+    downloadJsonBackup(state);
     await refreshBootstrap();
     showToast('Backup database & file berhasil diselesaikan', 'success');
   }, [refreshBootstrap, showToast, state]);
