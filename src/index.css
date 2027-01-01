@@ -30,12 +30,12 @@
   --color-on-danger-container: #991b1b;
 
   /* Typography */
-  --font-title: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-label: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-supporting: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-metric: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-title: "Manrope", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "Manrope", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-label: "Manrope", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-supporting: "Manrope", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-metric: "Manrope", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Spacing aliases matching design tokens */
   --spacing-gutter-xs: 4px;
@@ -52,11 +52,52 @@
 }
 
 @layer base {
+  :root.dark {
+    --color-background: #000000;
+    --color-on-background: #fafafa;
+    --color-surface: #0a0a0c;
+    --color-on-surface: #fafafa;
+    --color-surface-subtle: #141418;
+    --color-on-surface-subtle: #a1a1aa;
+    --color-border: #27272a;
+    --color-text-secondary: #a1a1aa;
+    --color-primary-container: #172554;
+    --color-on-primary-container: #93c5fd;
+    --color-success-container: #052e16;
+    --color-on-success-container: #4ade80;
+    --color-warning-container: #451a03;
+    --color-on-warning-container: #fbbf24;
+    --color-danger-container: #450a0a;
+    --color-on-danger-container: #f87171;
+  }
+
   html,
   body {
     background-color: var(--color-background);
     color: var(--color-on-background);
     font-family: var(--font-body);
+  }
+
+  /* Slow-mo transition for Dark/Light mode */
+  html,
+  body,
+  main,
+  aside,
+  header,
+  section,
+  article,
+  div,
+  button,
+  input,
+  select,
+  textarea,
+  table,
+  tr,
+  td,
+  th {
+    transition: background-color 700ms cubic-bezier(0.4, 0, 0.2, 1),
+      color 700ms cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 700ms cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   /* Crisp focus rings for accessibility */

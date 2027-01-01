@@ -5,8 +5,8 @@ import { useArsipin } from '../context/ArsipinContext';
 export const LoginPage: React.FC = () => {
   const { state, login } = useArsipin();
   const [mode, setMode] = useState<'login' | 'forgot'>('login');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState('budi@brendigital.id');
+  const [password, setPassword] = useState('arsipin123');
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(true);
   const [loginLoading, setLoginLoading] = useState(false);

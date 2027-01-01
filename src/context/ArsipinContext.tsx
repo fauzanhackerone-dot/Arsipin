@@ -48,6 +48,8 @@ interface ArsipinContextValue {
   folderFilterPreset: string;
   toast: ToastState | null;
   isLoading: boolean;
+  theme: 'light' | 'dark';
+  toggleTheme: () => void;
 
   navigate: (next: NavRoute, options?: { docId?: string; category?: string; folderId?: string }) => void;
   setGlobalSearch: (q: string) => void;
@@ -117,6 +119,29 @@ export const ArsipinProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [categoryFilterPreset, setCategoryFilterPreset] = useState('Semua');
   const [folderFilterPreset, setFolderFilterPreset] = useState('Semua');
   const [toast, setToast] = useState<ToastState | null>(null);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    try {
+      return localStorage.getItem('arsipin_theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem('arsipin_theme', theme);
+    } catch {}
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  }, []);
 
   const showToast = useCallback((message: string, tone: 'default' | 'success' | 'danger' = 'default') => {
     setToast({ message, tone });
@@ -562,6 +587,8 @@ export const ArsipinProvider: React.FC<{ children: React.ReactNode }> = ({ child
         folderFilterPreset,
         toast,
         isLoading,
+        theme,
+        toggleTheme,
         navigate,
         setGlobalSearch,
         setCategoryFilterPreset,

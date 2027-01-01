@@ -10,10 +10,12 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Moon,
   Search,
   Send,
   Settings,
   Star,
+  Sun,
   Trash2,
   Users,
   X,
@@ -58,6 +60,8 @@ export const Layout: React.FC<LayoutProps> = ({
     incomingPendingCount,
     logout,
     toast,
+    theme,
+    toggleTheme,
   } = useArsipin();
 
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -291,8 +295,30 @@ export const Layout: React.FC<LayoutProps> = ({
             )}
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             {headerRight}
+
+            {/* Dark / Light Mode Toggle */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              title={theme === 'dark' ? 'Beralih ke Mode Terang' : 'Beralih ke Mode Gelap'}
+              aria-label={theme === 'dark' ? 'Beralih ke Mode Terang' : 'Beralih ke Mode Gelap'}
+              className="inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle transition-colors"
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4 text-warning" /> : <Moon className="w-4 h-4" />}
+            </button>
+
+            {/* Quick Logout Button */}
+            <button
+              type="button"
+              onClick={logout}
+              title="Keluar dari sistem"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-border bg-surface text-xs font-medium text-danger hover:bg-danger-container hover:border-danger/30 transition-colors"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Keluar</span>
+            </button>
 
             {/* User Profile Menu */}
             <div ref={profileRef} className="relative pl-3 border-l border-border">
