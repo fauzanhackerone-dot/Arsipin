@@ -11,6 +11,8 @@ import {
   LogOut,
   Menu,
   Moon,
+  PanelLeftClose,
+  PanelLeftOpen,
   Search,
   Send,
   Settings,
@@ -65,6 +67,7 @@ export const Layout: React.FC<LayoutProps> = ({
   } = useArsipin();
 
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
 
@@ -162,36 +165,49 @@ export const Layout: React.FC<LayoutProps> = ({
         />
       )}
 
-      {/* AppSidebar (Left 256px) */}
+      {/* AppSidebar (Bright Blue, Collapsible) */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 w-64 bg-primary-navy text-on-primary-navy flex flex-col border-r border-secondary-navy transform transition-transform duration-200 ease-out lg:translate-x-0 lg:static shrink-0 ${
+        className={`fixed inset-y-0 left-0 z-40 ${
+          sidebarCollapsed ? 'lg:w-[76px]' : 'w-64'
+        } bg-[#2563EB] text-white flex flex-col border-r border-blue-400/30 transform transition-all duration-300 ease-out lg:translate-x-0 lg:static shrink-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Brand Header */}
-        <div className="h-16 px-6 flex items-center justify-between border-b border-secondary-navy shrink-0">
+        <div className="h-16 px-4 flex items-center justify-between border-b border-white/15 shrink-0">
           <button
             type="button"
             onClick={() => handleNavClick('dashboard')}
-            className="flex items-center gap-2.5 text-left rounded"
+            className="flex items-center gap-2.5 text-left rounded-xl min-w-0"
           >
-            <span className="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white/20 text-white shrink-0">
               <Archive className="w-4 h-4" />
             </span>
-            <span className="flex flex-col min-w-0">
-              <span className="text-sm font-semibold text-on-primary-navy tracking-tight truncate">
-                {state.settings.appName}
+            {!sidebarCollapsed && (
+              <span className="flex flex-col min-w-0">
+                <span className="text-sm font-bold text-white tracking-tight truncate">
+                  {state.settings.appName}
+                </span>
+                <span className="text-xs text-blue-100 truncate">
+                  {state.settings.organizationName}
+                </span>
               </span>
-              <span className="text-xs text-primary-container truncate">
-                {state.settings.organizationName}
-              </span>
-            </span>
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => setSidebarCollapsed((v) => !v)}
+            aria-label={sidebarCollapsed ? 'Buka sidebar' : 'Tutup sidebar'}
+            title={sidebarCollapsed ? 'Buka sidebar' : 'Tutup sidebar'}
+            className="hidden lg:inline-flex p-1.5 rounded-xl text-blue-100 hover:text-white hover:bg-white/15 transition-colors"
+          >
+            {sidebarCollapsed ? <PanelLeftOpen className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
           </button>
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Tutup menu navigasi"
-            className="lg:hidden p-1.5 rounded text-primary-container hover:text-on-primary-navy hover:bg-secondary-navy"
+            className="lg:hidden p-1.5 rounded-xl text-blue-100 hover:text-white hover:bg-white/15"
           >
             <X className="w-5 h-5" />
           </button>
@@ -200,13 +216,15 @@ export const Layout: React.FC<LayoutProps> = ({
         {/* Navigation Menu */}
         <nav
           aria-label="Navigasi utama"
-          className="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-6"
+          className="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-5"
         >
           {sections.map((section) => (
             <div key={section.title}>
-              <p className="px-2.5 mb-1.5 text-[11px] font-medium text-primary-container/80 uppercase tracking-wider">
-                {section.title}
-              </p>
+              {!sidebarCollapsed && (
+                <p className="px-2.5 mb-1.5 text-[11px] font-semibold text-blue-100/80 uppercase tracking-wider">
+                  {section.title}
+                </p>
+              )}
               <ul className="flex flex-col gap-1">
                 {section.items.map((item) => {
                   const Icon = item.icon;
@@ -217,18 +235,23 @@ export const Layout: React.FC<LayoutProps> = ({
                         type="button"
                         onClick={() => handleNavClick(item.route)}
                         aria-current={isActive ? 'page' : undefined}
-                        className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded text-sm transition-colors duration-150 ${
+                        title={sidebarCollapsed ? item.label : undefined}
+                        className={`w-full flex items-center ${
+                          sidebarCollapsed ? 'justify-center px-2' : 'justify-between px-3'
+                        } gap-2 py-2.5 rounded-xl text-sm transition-colors duration-150 ${
                           isActive
-                            ? 'bg-primary text-on-primary font-medium'
-                            : 'text-primary-container hover:bg-secondary-navy hover:text-on-primary-navy font-normal'
+                            ? 'bg-white/25 text-white font-semibold shadow-sm'
+                            : 'text-blue-50 hover:bg-white/15 hover:text-white font-normal'
                         }`}
                       >
                         <span className="flex items-center gap-2.5 min-w-0">
                           <Icon className="w-4 h-4 shrink-0" />
-                          <span className="truncate whitespace-nowrap">{item.label}</span>
+                          {!sidebarCollapsed && (
+                            <span className="truncate whitespace-nowrap">{item.label}</span>
+                          )}
                         </span>
-                        {typeof item.badge === 'number' && (
-                          <span className="px-2 py-0.5 rounded-full bg-secondary-navy text-on-secondary-navy text-xs font-medium tabular-nums shrink-0">
+                        {!sidebarCollapsed && typeof item.badge === 'number' && (
+                          <span className="px-2 py-0.5 rounded-full bg-white/20 text-white text-xs font-medium tabular-nums shrink-0">
                             {item.badge}
                           </span>
                         )}
@@ -241,20 +264,36 @@ export const Layout: React.FC<LayoutProps> = ({
           ))}
         </nav>
 
-        {/* Sidebar Storage Footer */}
-        <div className="p-4 border-t border-secondary-navy shrink-0">
-          <div className="flex items-center justify-between gap-2 text-xs">
-            <span className="text-primary-container">Penyimpanan Privat</span>
-            <span className="text-on-primary-navy font-medium tabular-nums">
-              {String(storageUsedGB).replace('.', ',')} / {state.settings.storageLimitGB} GB
-            </span>
-          </div>
-          <div className="mt-2 w-full h-1.5 rounded-full bg-secondary-navy overflow-hidden">
-            <div
-              className="h-full rounded-full bg-primary transition-all duration-300"
-              style={{ width: `${storagePct}%` }}
-            />
-          </div>
+        {/* Sidebar Storage & Logout Footer */}
+        <div className="p-3 border-t border-white/15 shrink-0 flex flex-col gap-3">
+          {!sidebarCollapsed && (
+            <div className="px-1">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="text-blue-100">Penyimpanan Privat</span>
+                <span className="text-white font-medium tabular-nums">
+                  {String(storageUsedGB).replace('.', ',')} / {state.settings.storageLimitGB} GB
+                </span>
+              </div>
+              <div className="mt-2 w-full h-1.5 rounded-full bg-white/20 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-white transition-all duration-300"
+                  style={{ width: `${storagePct}%` }}
+                />
+              </div>
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={logout}
+            title="Keluar dari sistem"
+            className={`w-full flex items-center ${
+              sidebarCollapsed ? 'justify-center px-2' : 'justify-center px-3'
+            } gap-2 py-2.5 rounded-xl bg-white/15 hover:bg-red-500 text-white text-sm font-medium transition-colors`}
+          >
+            <LogOut className="w-4 h-4 shrink-0" />
+            {!sidebarCollapsed && <span>Keluar</span>}
+          </button>
         </div>
       </aside>
 
@@ -304,20 +343,9 @@ export const Layout: React.FC<LayoutProps> = ({
               onClick={toggleTheme}
               title={theme === 'dark' ? 'Beralih ke Mode Terang' : 'Beralih ke Mode Gelap'}
               aria-label={theme === 'dark' ? 'Beralih ke Mode Terang' : 'Beralih ke Mode Gelap'}
-              className="inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle transition-colors"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-xl border border-border bg-surface text-on-surface hover:bg-surface-subtle transition-colors"
             >
               {theme === 'dark' ? <Sun className="w-4 h-4 text-warning" /> : <Moon className="w-4 h-4" />}
-            </button>
-
-            {/* Quick Logout Button */}
-            <button
-              type="button"
-              onClick={logout}
-              title="Keluar dari sistem"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-border bg-surface text-xs font-medium text-danger hover:bg-danger-container hover:border-danger/30 transition-colors"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Keluar</span>
             </button>
 
             {/* User Profile Menu */}

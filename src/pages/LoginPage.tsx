@@ -61,7 +61,7 @@ export const LoginPage: React.FC = () => {
         {/* Auth Card: Login */}
         {mode === 'login' ? (
           <main className="bg-surface border border-border rounded-lg p-6 sm:p-8 flex flex-col gap-6">
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-1 text-center">
               <h2 className="text-base font-semibold text-on-surface">
                 Masuk ke Akun Anda
               </h2>
@@ -72,25 +72,10 @@ export const LoginPage: React.FC = () => {
 
             <form onSubmit={handleLogin} className="flex flex-col gap-4">
               {loginError && (
-                <div className="px-3.5 py-2.5 rounded bg-danger-soft text-danger text-xs font-medium border border-danger/20">
+                <div className="px-3.5 py-2.5 rounded-xl bg-danger-soft text-danger text-xs font-medium border border-danger/20">
                   {loginError}
                 </div>
               )}
-              <div className="px-3.5 py-2.5 rounded bg-surface-subtle border border-border flex items-center justify-between gap-2">
-                <div className="text-xs text-text-secondary">
-                  <span className="font-semibold text-on-surface">Akun Demo:</span> budi@brendigital.id / arsipin123
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmail('budi@brendigital.id');
-                    setPassword('arsipin123');
-                  }}
-                  className="text-xs font-medium text-primary hover:underline shrink-0"
-                >
-                  Isi Otomatis
-                </button>
-              </div>
               <label className="flex flex-col gap-1.5">
                 <span className="text-sm font-medium text-on-surface">Alamat Email</span>
                 <input
@@ -138,22 +123,10 @@ export const LoginPage: React.FC = () => {
                 </span>
               </label>
 
-              <label className="inline-flex items-center gap-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={remember}
-                  onChange={(e) => setRemember(e.target.checked)}
-                  className="rounded-sm border-border text-primary focus:ring-primary"
-                />
-                <span className="text-xs text-text-secondary">
-                  Pertahankan sesi masuk selama 7 hari
-                </span>
-              </label>
-
               <button
                 type="submit"
                 disabled={loginSuccess}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-secondary-navy text-sm font-medium transition-colors disabled:opacity-70"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-on-primary hover:bg-secondary-navy text-sm font-medium transition-colors disabled:opacity-70"
               >
                 <LogIn className="w-4 h-4" aria-hidden="true" />
                 <span>Masuk ke Dashboard</span>
@@ -168,29 +141,6 @@ export const LoginPage: React.FC = () => {
                 Autentikasi berhasil. Mengalihkan ke Dashboard ARSIPIN...
               </div>
             )}
-
-            <div className="pt-4 border-t border-border">
-              <p className="text-xs text-text-secondary mb-2">Akses cepat akun demo:</p>
-              <div className="flex flex-wrap gap-2">
-                {state.users.slice(0, 3).map((u) => (
-                  <button
-                    key={u.id}
-                    type="button"
-                    onClick={() => {
-                      setEmail(u.email);
-                      setPassword('demo12345');
-                    }}
-                    className={`px-2.5 py-1 rounded text-xs border transition-colors ${
-                      email === u.email
-                        ? 'bg-primary-container border-primary text-on-primary-container font-medium'
-                        : 'bg-background border-border text-on-surface-subtle hover:bg-surface-subtle'
-                    }`}
-                  >
-                    {u.name} · {u.role}
-                  </button>
-                ))}
-              </div>
-            </div>
           </main>
         ) : (
           <section className="bg-surface border border-border rounded-lg p-6 sm:p-8 flex flex-col gap-6">
