@@ -283,6 +283,23 @@ export const Layout: React.FC<LayoutProps> = ({
             </div>
           )}
 
+          {/* User Profile in Sidebar */}
+          <div className={`flex items-center ${sidebarCollapsed ? 'justify-center' : 'gap-2.5 px-1'}`}>
+            <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/20 text-white text-xs font-bold shrink-0">
+              {getInitials(currentUser.name)}
+            </span>
+            {!sidebarCollapsed && (
+              <span className="flex flex-col text-left leading-tight min-w-0">
+                <span className="text-sm font-semibold text-white truncate">
+                  {currentUser.name}
+                </span>
+                <span className="text-xs text-blue-100 truncate">
+                  {currentUser.role}
+                </span>
+              </span>
+            )}
+          </div>
+
           <button
             type="button"
             onClick={logout}
@@ -311,26 +328,10 @@ export const Layout: React.FC<LayoutProps> = ({
               <Menu className="w-5 h-5" />
             </button>
 
-            {showGlobalSearch ? (
-              <label className="flex-1 max-w-xl relative flex items-center">
-                <span className="sr-only">Cari arsip global</span>
-                <span
-                  aria-hidden="true"
-                  className="absolute left-3 text-text-secondary pointer-events-none"
-                >
-                  <Search className="w-4 h-4" />
-                </span>
-                <input
-                  type="search"
-                  value={globalSearch}
-                  onChange={(e) => setGlobalSearch(e.target.value)}
-                  onKeyDown={handleSearchKeyDown}
-                  placeholder={searchPlaceholder}
-                  className="w-full pl-9 pr-4 py-2 rounded bg-background border border-border text-sm text-on-surface placeholder:text-text-secondary focus:bg-surface focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none transition-colors"
-                />
-              </label>
-            ) : (
-              headerLeft
+            {headerLeft || (
+              <span className="text-sm font-semibold text-on-surface truncate">
+                {state.settings.appName}
+              </span>
             )}
           </div>
 
