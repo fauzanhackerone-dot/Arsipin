@@ -165,22 +165,26 @@ export const Layout: React.FC<LayoutProps> = ({
         />
       )}
 
-      {/* AppSidebar (Bright Blue, Collapsible) */}
+      {/* AppSidebar (Bright Blue in Light Mode, Dark in Dark Mode, Collapsible) */}
       <aside
         className={`fixed inset-y-0 left-0 z-40 ${
           sidebarCollapsed ? 'lg:w-[76px]' : 'w-64'
-        } bg-[#2563EB] text-white flex flex-col border-r border-blue-400/30 transform transition-all duration-300 ease-out lg:translate-x-0 lg:static shrink-0 ${
+        } bg-[#2563EB] dark:bg-[#0a0a0c] text-white flex flex-col border-r border-blue-400/30 dark:border-zinc-800 transform transition-all duration-300 ease-out lg:translate-x-0 lg:static shrink-0 ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         {/* Brand Header */}
-        <div className="h-16 px-4 flex items-center justify-between border-b border-white/15 shrink-0">
+        <div
+          className={`${
+            sidebarCollapsed ? 'py-3 px-2 flex-col gap-2' : 'h-16 px-4 justify-between'
+          } flex items-center border-b border-white/15 dark:border-zinc-800 shrink-0`}
+        >
           <button
             type="button"
             onClick={() => handleNavClick('dashboard')}
             className="flex items-center gap-2.5 text-left rounded-xl min-w-0"
           >
-            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white/20 text-white shrink-0">
+            <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-white/20 dark:bg-zinc-800 text-white shrink-0">
               <Archive className="w-4 h-4" />
             </span>
             {!sidebarCollapsed && (
@@ -188,7 +192,7 @@ export const Layout: React.FC<LayoutProps> = ({
                 <span className="text-sm font-bold text-white tracking-tight truncate">
                   {state.settings.appName}
                 </span>
-                <span className="text-xs text-blue-100 truncate">
+                <span className="text-xs text-blue-100 dark:text-zinc-400 truncate">
                   {state.settings.organizationName}
                 </span>
               </span>
@@ -199,7 +203,7 @@ export const Layout: React.FC<LayoutProps> = ({
             onClick={() => setSidebarCollapsed((v) => !v)}
             aria-label={sidebarCollapsed ? 'Buka sidebar' : 'Tutup sidebar'}
             title={sidebarCollapsed ? 'Buka sidebar' : 'Tutup sidebar'}
-            className="hidden lg:inline-flex p-1.5 rounded-xl text-blue-100 hover:text-white hover:bg-white/15 transition-colors"
+            className="hidden lg:inline-flex p-1.5 rounded-xl text-blue-100 dark:text-zinc-400 hover:text-white hover:bg-white/15 dark:hover:bg-zinc-800 transition-colors shrink-0"
           >
             {sidebarCollapsed ? <PanelLeftOpen className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
           </button>
@@ -207,7 +211,7 @@ export const Layout: React.FC<LayoutProps> = ({
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Tutup menu navigasi"
-            className="lg:hidden p-1.5 rounded-xl text-blue-100 hover:text-white hover:bg-white/15"
+            className="lg:hidden p-1.5 rounded-xl text-blue-100 dark:text-zinc-400 hover:text-white hover:bg-white/15 dark:hover:bg-zinc-800"
           >
             <X className="w-5 h-5" />
           </button>
@@ -323,16 +327,10 @@ export const Layout: React.FC<LayoutProps> = ({
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Buka menu navigasi"
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-border bg-surface text-on-surface hover:bg-surface-subtle shrink-0"
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl border border-border bg-surface text-on-surface hover:bg-surface-subtle shrink-0"
             >
               <Menu className="w-5 h-5" />
             </button>
-
-            {headerLeft || (
-              <span className="text-sm font-semibold text-on-surface truncate">
-                {state.settings.appName}
-              </span>
-            )}
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
