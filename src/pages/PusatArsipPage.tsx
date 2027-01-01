@@ -90,7 +90,7 @@ export const PusatArsipPage: React.FC = () => {
         </button>
       }
     >
-      <div className="max-w-7xl mx-auto flex flex-col gap-6">
+      <div className="w-full flex flex-col gap-6">
         {/* PageHeader */}
         <section className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div className="flex flex-col gap-1">

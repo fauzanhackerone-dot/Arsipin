@@ -62,7 +62,7 @@ export const PencarianPage: React.FC = () => {
         </span>
       }
     >
-      <div className="max-w-7xl mx-auto flex flex-col gap-6">
+      <div className="w-full flex flex-col gap-6">
         {/* Search Hero Panel */}
         <section className="bg-surface border border-border rounded-md p-6 flex flex-col gap-4">
           <div className="flex flex-col gap-1">

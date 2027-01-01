@@ -136,7 +136,7 @@ export const DetailDokumenPage: React.FC = () => {
         </div>
       }
     >
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+      <div className="w-full grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         {/* Document Preview Viewer (2/3) */}
         <section className="lg:col-span-2 bg-surface border border-border rounded-md flex flex-col overflow-hidden">
           <div className="px-6 py-4 border-b border-border flex flex-wrap items-center justify-between gap-2 bg-surface-subtle">

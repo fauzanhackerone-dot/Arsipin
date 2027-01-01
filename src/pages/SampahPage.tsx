@@ -48,7 +48,7 @@ export const SampahPage: React.FC = () => {
         </button>
       }
     >
-      <div className="max-w-7xl mx-auto flex flex-col gap-6">
+      <div className="w-full flex flex-col gap-6">
         <section className="flex flex-col gap-1">
           <h1 className="text-2xl font-bold text-on-surface tracking-tight">Sampah Arsip</h1>
           <p className="text-sm text-text-secondary">
