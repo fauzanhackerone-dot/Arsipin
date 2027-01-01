@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  /* Color Palette — Stitch ARSIPIN Design Tokens */
-  --color-primary-navy: #172554;
+  /* Color Palette — ARSIPIN Redesign Tokens */
+  --color-primary-navy: #0f1a2e;
   --color-on-primary-navy: #ffffff;
   --color-secondary-navy: #1e3a8a;
   --color-on-secondary-navy: #ffffff;
-  --color-primary: #2563eb;
+  --color-primary: #2453d4;
   --color-on-primary: #ffffff;
-  --color-primary-container: #dbeafe;
-  --color-on-primary-container: #1e3a8a;
-  --color-background: #f8fafc;
-  --color-on-background: #0f172a;
+  --color-primary-container: #eaf0fe;
+  --color-on-primary-container: #2453d4;
+  --color-background: #f6f7fb;
+  --color-on-background: #0f1a2e;
   --color-surface: #ffffff;
-  --color-on-surface: #0f172a;
-  --color-surface-subtle: #f1f5f9;
-  --color-on-surface-subtle: #475569;
-  --color-border: #e2e8f0;
-  --color-text-secondary: #64748b;
-  --color-success: #12883e;
-  --color-success-container: #dcfce7;
-  --color-on-success-container: #166534;
-  --color-warning: #b36205;
-  --color-warning-container: #fef3c7;
-  --color-on-warning-container: #92400e;
+  --color-on-surface: #0f1a2e;
+  --color-surface-subtle: #eef0f5;
+  --color-on-surface-subtle: #4a566b;
+  --color-border: #e6e9f0;
+  --color-text-secondary: #667085;
+  --color-success: #147a47;
+  --color-success-container: #e3f5ea;
+  --color-on-success-container: #147a47;
+  --color-warning: #98590a;
+  --color-warning-container: #fdf1da;
+  --color-on-warning-container: #98590a;
   --color-danger: #dc2626;
   --color-on-danger: #ffffff;
   --color-danger-container: #fee2e2;
