@@ -76,6 +76,21 @@ export const LoginPage: React.FC = () => {
                   {loginError}
                 </div>
               )}
+              <div className="px-3.5 py-2.5 rounded bg-surface-subtle border border-border flex items-center justify-between gap-2">
+                <div className="text-xs text-text-secondary">
+                  <span className="font-semibold text-on-surface">Akun Demo:</span> budi@brendigital.id / arsipin123
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEmail('budi@brendigital.id');
+                    setPassword('arsipin123');
+                  }}
+                  className="text-xs font-medium text-primary hover:underline shrink-0"
+                >
+                  Isi Otomatis
+                </button>
+              </div>
               <label className="flex flex-col gap-1.5">
                 <span className="text-sm font-medium text-on-surface">Alamat Email</span>
                 <input

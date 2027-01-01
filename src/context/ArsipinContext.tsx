@@ -10,6 +10,7 @@ import {
   UserAccount,
 } from '../types/arsipin';
 import { downloadDocumentFile, downloadJsonBackup } from '../utils/formatters';
+import { initialSeedState } from '../data/seedData';
 
 interface ToastState {
   message: string;
@@ -143,6 +144,16 @@ export const ArsipinProvider: React.FC<{ children: React.ReactNode }> = ({ child
         backups: res.data.backupRecords || [],
       });
       setRoute((prev) => (prev === 'login' ? 'dashboard' : prev));
+    } else if (res.status === 500) {
+      // Fallback to local demo mode if DATABASE_URL is not configured yet
+      const saved = localStorage.getItem('arsipin_demo_auth');
+      if (saved === 'true') {
+        setState({ ...initialSeedState, isAuthenticated: true });
+        setRoute((prev) => (prev === 'login' ? 'dashboard' : prev));
+      } else {
+        setState(emptyState);
+        setRoute('login');
+      }
     } else {
       setState(emptyState);
       setRoute('login');
@@ -194,6 +205,17 @@ export const ArsipinProvider: React.FC<{ children: React.ReactNode }> = ({ child
         method: 'POST',
         body: JSON.stringify({ email, password }),
       });
+      if (res.status === 500) {
+        // Demo fallback when DATABASE_URL is not configured
+        const demoUser =
+          initialSeedState.users.find((u) => u.email.toLowerCase() === email.toLowerCase()) ||
+          initialSeedState.users[0];
+        localStorage.setItem('arsipin_demo_auth', 'true');
+        setState({ ...initialSeedState, isAuthenticated: true, currentUserId: demoUser.id });
+        setRoute('dashboard');
+        showToast(`Selamat datang, ${demoUser.name} (Mode Demo)`, 'success');
+        return null;
+      }
       if (!res.ok) {
         return res.data?.error || 'Gagal masuk. Periksa email dan password Anda.';
       }
@@ -206,7 +228,8 @@ export const ArsipinProvider: React.FC<{ children: React.ReactNode }> = ({ child
   );
 
   const logout = useCallback(async () => {
-    await apiJson('/api/auth/logout', { method: 'POST' });
+    localStorage.removeItem('arsipin_demo_auth');
+    await apiJson('/api/auth/logout', { method: 'POST' }).catch(() => {});
     setState(emptyState);
     setRoute('login');
     showToast('Sesi diakhiri');
